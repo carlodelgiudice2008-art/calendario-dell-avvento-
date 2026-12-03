@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Calendario dell'Avvento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600&display=swap">
+<style>
+/* COLORI: se vuoi cambiarli, modifica solo questi valori */
+:root {
+  --sfondo: #e0d2ce;
+  --testo: #1f2a22;
+  --rosso-casella: #b31e16;
+  --verde-casella: #1e6b3a;
+  --rosso: #b3202a;
+  --verde: #1e6b3a;
+  --oro: #dcbc6a;
+  --rosa: #ff8da1;
+  --bordo: #d5e2d7;
+  --carattere-titoli: "DM Serif Display", Georgia, serif;
+  --carattere-testo: "Inter", Arial, sans-serif;
+}
+
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  font-family: var(--carattere-testo);
+  font-size: 20px;
+  line-height: 1;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-top: 10px solid var(--rosso);
+}
+
+.contenitore { max-width: 820px; margin: 0 auto; }
+
+h1 {
+  font-family: var(--carattere-titoli);
+  font-weight: 400;
+  font-size: 2.6rem;
+  color: var(--rosso);
+  text-align: center;
+  margin: 5px 0 3px;
+}
+h2 {
+  font-size: 20px;
+  font-weight: 300;
+  text-align: center;
+  margin: 0; 
+}
+.frase { text-align: center; margin: 0 0 10px; }
+b { color: var(--rosa); }
+/* La griglia delle caselle: 4 colonne sul telefono, 6 sullo schermo grande */
+.caselle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (min-width: 640px) { .caselle { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
+
+.casella {
+  aspect-ratio: 1/1;
+  border: 4px solid var(--oro);
+  border-radius: 8px;
+  color: var(--oro);
+  font-family: var(--carattere-titoli);
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.casella small { font-family: var(--carattere-testo); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+.rossa { background: var(--rosso-casella); }
+.verde { background: var(--verde); }
+.rosa { background: var(--rosa);}
+.bloccata { color: var(--sfondo); border-color: #d8d391; }
+.casella:focus-visible { outline: 3px solid var(--testo); outline-offset: 2px; }
+
+/* La finestra che si apre cliccando una casella */
+#finestra {
+  position: fixed; inset: 0;
+  background: rgba(20, 30, 22, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+#finestra[hidden] { display: none; }
+.foglio {
+  line-height: 1.5;
+  background: #fff;
+  border-top: 6px solid var(--rosso);
+  border-radius: 10px;
+  max-width: 440px; width: 100%;
+  max-height: 85vh; overflow: auto;
+  padding: 24px;
+}
+.foglio .numero { font-family: var(--carattere-titoli); font-size: 3rem; line-height: 1; color: var(--verde); margin: 0; }
+.foglio .testo { white-space: pre-wrap; font-size: 1.1rem; margin: 12px 0 20px; }
+.foglio .testo img { width: 100%; max-width: 275px; height: auto; margin: 14px auto; display: block; }
+.foglio .testo a { color: var(--rosso); font-weight: 600; }
+.foglio button {
+  background: var(--rosso); color: #fff; border: 0; border-radius: 6px;
+  padding: 10px 18px; font-size: 1rem; cursor: pointer;
+}
+@media (max-width: 639px) {
+  body {
+    padding-left: max(10px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+  }
+  .contenitore {
+    min-height: calc(100dvh - 20px); /* Occupa tutta l'altezza dello schermo */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+    box-sizing: border-box;
+  }
+  .caselle {
+    flex: 1;                               /* Si espande per riempire lo spazio verticale */
+    grid-template-rows: repeat(6, 1fr);    /* Divide lo spazio in 6 righe uguali */
+    gap: 8px;
+  }
+  .casella {
+    aspect-ratio: auto;  /* Toglie il quadrato fisso così la casella si allunga in verticale */
+    height: 100%;
+    min-height: 0;
+    font-size: 2rem;
+  }
+}
+
+</style>
+
+<div class="contenitore">
+  <h1>Calendario dell'Avvento</h1>
+  <h2> Per la mia <b>nanetta</b> preferita </h2>
+  <p class="frase">Hai una casella al giorno, divertiti</p>
+  <div class="caselle" id="caselle"></div>
+</div>
+
+<div id="finestra" hidden>
+  <div class="foglio">
+    <p class="numero" id="numero"></p>
+    <p class="testo" id="testo"></p>
+    <button type="button" id="chiudi">Chiudi</button>
+  </div>
+</div>
+
+<script>
+// L'anno del calendario
+var ANNO = 2026;
+
+// Scrivi il testo tra le virgolette. Se è vuoto, la casella dice "ancora vuota".
+var MESSAGGI = [
+  "Che dire, è iniziato dicembre... miglior mese btw  e con lui inizia anche questo calendario. <br>Questa casella la userò un po come introduzioni. <br>Ogni casella si aprirà nel suo giorno e rimarrà aperta fino alla fine, ognuna contiene mmmm chissà, lo scoprirai.",  // 1 dicembre
+  "Come prima effettiva casella, fun fact: <br>mentre scrivevo il codice per questo calendario eravamo in chiamata... e come al tuo solito hai avuto un ottimo tempismo. Mi hai chiamato che stavi sclerando per Leopardi.<br>Continuavi a chiedermi che stessi facendo e ti faccio che avevo un compito di informatica. Ovviamente mi hai anche chiesto di farti vedere come stava venendo ahahahha <br>Mi fai morire   sono i momenti come questi che fanno la differenza.<br>Grazie semplicemente per essere te",  // 2 dicembre
+  'Si sta avvicinando il weekend lungo, ottima scusa per vedersi. Nei prossimi giorni ci saranno vari spunti da aggiungere alla lista delle cose da fare.<br>SI VA DI TIKTOKKK<br><ul><li><a href="https://vm.tiktok.com/ZN8uBW9oC/" target="blank">Un classico</a></li><li><a href="https://vm.tiktok.com/ZN8uBoqmE/" target="blank">Questo si può fare mentre cuciniamo</a></li></ul>',  // 3 dicembre
+  "Oggi variamo un po<br>Riceverai il contenuto della casella di persona. Un po di dolce la mattina aiuta sempre😋 🙊",  // 4 dicembre
+  'Buongiorno, ho ancora qualche tiktok nella manica, così facciamo le persone produttive<br> <ul><li><a href="https://vm.tiktok.com/ZN8uBnPtc/" target="blank">Molto rappresentativo</a></li><li><a href="https://vm.tiktok.com/ZN8uSSTWT/" target="blank">lol</a></li></ul>',  // 5 dicembre
+  "Facciamo un gioco<br>Preparati ALMENO 3 cose recenti che ti hanno fatta stare male e che non mi hai mai detto. Quando ci troveremo prendiamo un momento per parlarne. Ricordati che sono qua per ascoltarti, non mi stancherò mai di farlo. Quindi non farti problemi okeyy",  // 6 dicembre
+  "Siamo già al 7, sai questo cosa vuol dire, domani è il nostro giorno.<br>BUONO CHEFF: ormai è tradizione, ma stavolta cucinerò qualsiasi cosa tu voglia.<br>Una ricetta di tiktok, il tuo piatto preferito, una ricetta healty. Scegli tu<br>BONUS: lo so scegliere non è il tuo forte, per questo se non hai idee usa questo e mi occuperò di tutto io",  // 7 dicembre
+  "Buongiorno bimba,<br>oggi facciamo 4 mesiii. 4 mesi di pomeriggi passati insieme che mi svuotavano la mente da tutti i miei problemi. 4 mesi ma anche di più da incapaci nel cogliere i segnali che ci mandavamo per cui tra l'altro la pensavamo sempre uguale. 4 mesi di perfetto equilibrio tra il prenderci per il culo a vicenda e l'essere innamorati l'uno dell'altra. 4 mesi di ricatti tra torte per non farmi scappare e occhioni teneri che mi fanno cambiare idea all'istante (4 mesi e il michi non sapeva ancora che stessimo insieme ahhhjah).<br>Insomma, non mi stancherò mai di ringraziarti per tutto. Sei davvero speciale.<br>Ti amo nanetta🩷🩷🩷",  // 8 dicembre
+  "TOP 5 cose di te che non ti ho mai detto:<br><ol><li>ho un debole per la height difference, anche se penso si sia capito, quindi no non è imbarazzante dovermi abbassare per abbracciarti anzi lo adoro<li>trovo stra carino quando per vedere meglio da vicino socchiudi l'occhio destro perché poverino è un po ciecato<li>stimo molto la tua determinazione e maturità quando si parla di organizzazione<li>adoro stare sdraiato sul tuo petto e sentire il tuo battito<li>il neo che hai sul fianco destro è molto rawr</ol>",  // 9 dicembre
+  'Sai, qualche settimana fa ero andato in fissa con bruno mars e nulla<br>mi sei venuta in mente<br><a href="https://open.spotify.com/track/47Slg6LuqLaX0VodpSCvPt?si=UGZM3Ne9QG2_mErV3-bzCg&utm_source=copy-link&sci=spotify%3Acard-config%3A4BKy0jlrxdfL19WtAmNaSE" target="blank"><img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Bruno_Mars_-_Doo-Wops_%26_Hooligans.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Doo-Wops&Hooligans"></a><br>Vorrei che potessi vederti dai miei occhi' ,  // 10 dicembre
+  "Buongiornoo<br>lo sai cosa ci manca in questi giorni d’inverno<br>ESATTO andare a pattinare sul ghiaccio. Il primo pomeriggio libero ce lo riserviamo a questo, dai è d’obbligo",  // 11 dicembre
+  "Siamo arrivati a metà, come è passato veloce il tempo. È arrivato il momento del<br>BUONO DATE: dammi un giorno in cui sei libera, uno qualunque (magari dopo natale così sarò maggiorenne anch'io) organizzerò un date dall'inizio alla fine. Non dovrai preoccuparti di nulla" ,  // 12 dicembre
+  "Well well well, oggi mi sento particolarmente buono, ti do un indizio sul tuo regalo di Natale: avevo già in mente cosa prenderti ad agosto perché ci eri andata in fissa e ho dovuto ordinarlo mentre ero a dublino, diciamo che erano andati sold out e l'ho comprato appena li hanno riforniti perché erano a numero limitato. Basta opss ti ho detto anche troppo.",  // 13 dicembre
+  "Buongiornoo,<br>come il 4 questa casella contiene un pensierino che ti porterò direttamente a scuola. Con questo freddo ti tornerà utile qualcosa per scaldarti il pancino. Ci vediamo lì, baci baci 🩷",  // 14 dicembre
+  'Un po delle mie foto preferite di noi<br><img src="https://i.postimg.cc/WpkLbpBT/Screenshot-2026-11-25-094632.png" alt="Screenshot-2026-11-25-094632"><br>',  // 15 dicembre
+  "Scommetto che queste ultime settimane di scuola prima delle vacanze saranno belle piene per tutti e due come al solito.. che palle<br>Siccome ti conosco questo ti potrebbe tornare utile per i tuoi poveri denti così non te li consumi dall'ansia.<br>come al solito appena ci vediamo te li do",  // 16 dicembre
+  'Ciaoo bimba, ho trovato un tiktok che spaccherebbe per il 18.<br><a href="https://vm.tiktok.com/ZN8uoYgR7/" target="blank">18 del migliore</a><br>Oltre a quello oggi avrai il saggio di heels, in bocca al lupo!!🩷',  // 17 dicembre
+  "Buongiornoo,<br>è passato poco meno di un mese da quando ho scritto questo ma sono comunque certo che oggi mi sarò svegliato in ansia. Peccato però, mi sarebbe piaciuto venirti a vedere a cerchio.<br>Ti penserò mentre finisco gli ultimi preparativi in villa. Sappi che ti supporto, sono fiero di te.<br>PS: stasera non fatemi bere troppo ehh che verranno anche i miei dopo, so già che ogni gruppetto che incontro mi chiederà di fare un giro.<br>PSS: stragodo se abbiamo preso il cremino al pistacchio seehhh" ,  // 18 dicembre
+  "Heyy da quanto tempo. Sai sono curioso se alla fine siamo riusciti a convincere i nostri a farci dormire insieme dopo il 18. In ogni caso com'è andato, spero bene. Questa casella non mi impegno a riempirla più di tanto, saremo tutti sballati da ieri e a pensare che oggi avrò quello del nick mi viene da spararmi hajhahjhjah.<br>Quasi dimenticavo, mandami le foto appena ti riprendi, so già che le avrai tu insieme a quelle che ci avrà fatto la Giulia",  // 19 dicembre
+  'Allora non so quando ci vedremo di nuovo però BISOGNA fare a gara di casette di pan di zenzero. Dai guarda che bello ceh secondo me siamo dei bravi architetti.<br><a href=" https://vm.tiktok.com/ZN8uEGnLY/" target="blank">Casetteee</a>',  // 20 dicembre
+  "Altro giochino, molto in breve hai 5 domande a disposizione, io sarò obbligato a rispondere quindi pensaci bene. Sappi che ho paura ahjhajha",  // 21 dicembre
+  "Questo è per la prossima volta che ci vediamo.<br>BUONO FILM: Porterò tutto il necessario per una serata film, tu puoi scegliere quello che ti ispira. Per me spaccherebbe uno natalizio, per rimanere in tema, ma calendario tuo scelta tua.",  // 22 dicembre
+  "Heyyy, ultimo giorno di scuola prima delle vacanze stragodo<br>Ultimo pensierino prima della fine del calendario, giusto per tenere un clima natalizio. Vedrai vedrai🎄✨",  // 23 dicembre
+  "Buona vigiliaaa<br>che dire, siamo arrivati alla fine. Lo ammetto, è stato più difficile di quello che pensassi riempire 24 caselle, ma ce l’abbiamo fatta. Cambiando argomento, mi fa un po strano sai. Ceh 18 anni, so tanti hahaha e sinceramente non mi sento così.. non so adulto? Si può dire così. Sta di fatto che finalmente ci sono arrivato anch’io, con calma, era da un anno che aspettavo. NB (perché è più importante di un ps) sappi che ti penserò spegnendo le candeline, so che non si dicono i desideri ma facciamo un’eccezione dai, shh non lo saprà nessuno e poi non vale se si è già avverato, sei tutto 🩷🩷"   // 24 dicembre
+];
+
+var oggi = new Date();
+var dataItalia = oggi.toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
+var contenitore = document.getElementById("caselle");
+
+for (var giorno = 1; giorno <= 24; giorno++) {
+  var pulsante = document.createElement("button");
+  pulsante.type = "button";
+  if (giorno==8 ) {
+    pulsante.className = "casella " + (giorno === 8 ? "rosa" : "verde");
+  } else if (giorno == 24) {
+    pulsante.className = "casella " + (giorno === 24 ? "rosa" : "verde");
+  } else {
+    pulsante.className = "casella " + (giorno % 2 === 1 ? "rossa" : "verde");
+  }
+
+  // Una casella si apre se oggi è uguale o dopo il giorno scelto
+  var dataApertura = new Date(ANNO, 11, giorno); // mese 11 = dicembre
+  var aperta = oggi >= dataApertura;
+  if (!aperta) pulsante.className += " bloccata";
+
+  pulsante.innerHTML = giorno;
+  pulsante.onclick = creaApertura(giorno, aperta);
+  contenitore.appendChild(pulsante);
+}
+
+function creaApertura(giorno, aperta) {
+  return function () {
+    document.getElementById("numero").textContent = giorno;
+    if (aperta) {
+      document.getElementById("testo").innerHTML =
+        MESSAGGI[giorno - 1] || "Questa casella è ancora vuota.";
+    } else {
+      document.getElementById("testo").textContent =
+        "Nope, questa casella si aprirà il " + giorno + ". Torna più tardi";
+    }
+    document.getElementById("finestra").hidden = false;
+  };
+}
+
+document.getElementById("chiudi").onclick = function () {
+  document.getElementById("finestra").hidden = true;
+};
+</script>
+
+</body></html>
